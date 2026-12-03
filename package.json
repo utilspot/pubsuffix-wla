@@ -1,6 +1,6 @@
 {
   "name": "pubsuffix-wla",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Public suffix list lookups over a JSON API.",
   "type": "module",
   "homepage": "https://github.com/utilspot/pubsuffix-wla",
@@ -14,14 +14,15 @@
     "preview": "vite preview",
     "bitmake": "npx bitmake build",
     "server": "build/package/bin/pubsuffix_server",
-    "start": "npm run build && node server/server.js"
+    "start": "npm run build && node server/server.js",
+    "clean": "node tools/clean.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.20.2",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^6.1.1",
-    "bitmake": "^0.0.1-develop.17",
+    "bitmake": "^1.1.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "typescript": "^5.6.3",

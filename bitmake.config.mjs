@@ -2,9 +2,9 @@
 
 const prefix = "/package";
 const destDir = "${binaryRoot}";
-const devtoolPrefix = "${binaryRoot}/devtool";
+const devPrefix = "${binaryRoot}/devtool";
 const environment = {
-  PATH: [ devtoolPrefix + "/bin" ],
+  PATH: [ devPrefix + "/bin" ],
   NOCONFIGURE: 1,
 };
 
@@ -13,15 +13,15 @@ export default {
     sourceUrl: "https://ftp.gnu.org/gnu/m4/m4-1.4.19.tar.gz",
     action: "configure",
     variables: {
-      prefix: devtoolPrefix,
+      prefix: devPrefix,
     },
-    environment,
+    environment: { ...environment, CFLAGS: "-g -O2 -std=gnu17" },
   },
   "utility:autoconf": {
     sourceUrl: "https://ftp.gnu.org/gnu/autoconf/autoconf-2.71.tar.gz",
     action: "configure",
     variables: {
-      prefix: devtoolPrefix,
+      prefix: devPrefix,
     },
     environment,
   },
@@ -29,7 +29,7 @@ export default {
     sourceUrl: "https://ftp.gnu.org/gnu/automake/automake-1.16.tar.gz",
     action: "configure",
     variables: {
-      prefix: devtoolPrefix,
+      prefix: devPrefix,
     },
     environment,
   },
@@ -37,7 +37,7 @@ export default {
     sourceUrl: "https://ftp.gnu.org/gnu/libtool/libtool-2.4.7.tar.gz",
     action: "configure",
     variables: {
-      prefix: devtoolPrefix,
+      prefix: devPrefix,
     },
     environment,
   },
@@ -45,7 +45,7 @@ export default {
     sourceUrl: "https://ftp.gnu.org/gnu/gettext/gettext-0.22.5.tar.gz",
     action: "configure",
     variables: {
-      prefix: devtoolPrefix,
+      prefix: devPrefix,
     },
     environment,
   },
@@ -53,12 +53,12 @@ export default {
     sourceUrl: "https://github.com/pkgconf/pkgconf/releases/download/pkgconf-3.0.7/pkgconf-3.0.7.tar.gz",
     action: "configure",
     variables: {
-      prefix: devtoolPrefix,
+      prefix: devPrefix,
     },
     environment,
   },
   "bundle:zlib": {
-    sourceUrl: "https://zlib.net/zlib-1.3.2.tar.gz",
+    sourceUrl: "https://www.zlib.net/fossils/zlib-1.3.2.tar.gz",
     action: "configure",
     variables: {
       prefix,
@@ -139,13 +139,13 @@ export default {
     },
     environment: {
       ...environment,
-      PKG_CONFIG: devtoolPrefix + "/bin/pkgconf",
+      PKG_CONFIG: devPrefix + "/bin/pkgconf",
       PKG_CONFIG_LIBDIR: `${destDir + prefix}/lib/pkgconfig:${destDir + prefix}/share/pkgconfig`,
     },
     destDir,
   },
   "bundle:libnetq": {
-    sourceUrl: "https://github.com/libnetq/libnetq/archive/refs/tags/v1.1.0.tar.gz",
+    sourceUrl: "https://github.com/libnetq/libnetq/archive/refs/tags/v1.2.0.tar.gz",
     action: "cmake",
     cacheVariables: {
       CMAKE_PREFIX_PATH: destDir + prefix,
